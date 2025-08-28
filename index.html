@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="Content-Language" content="zh-CN" />
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+    <meta http-equiv="Pragma" content="no-cache" />
+    <meta http-equiv="Expires" content="0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Claude-4-1 主题 | 简易API 中转站 • Claude-4-1 优化通道</title>
+    <meta name="description" content="2025 年简易 API 中转站 — Claude-4-1 专题通道。国内直连、低延迟、稳定转发 Claude 与其他主流大模型 API，注册即送体验额度。">
+    <meta name="keywords" content="Claude-4-1, API 中转, AI 大模型, Claude API, GPT API, 简易API, 中转服务">
+    <meta property="og:title" content="Claude-4-1 主题 | 简易API 中转站" />
+    <meta property="og:description" content="专注 Claude-4-1 通道的 AI 大模型 API 中转服务，国内直连，低成本稳定。"/>
+    <link rel="icon" href="/claude.png" type="image/png">
+
+    <style>
+        :root{
+            --bg-1: #0f1724;       /* 深夜蓝 */
+            --bg-2: #0b1b2b;       /* 深蓝绿 */
+            --glass: rgba(255,255,255,0.04);
+            --card: rgba(255,255,255,0.03);
+            --accent: #8b5cf6;     /* 紫色 */
+            --accent-2: #06b6d4;   /* 青色 */
+            --muted: #9aa4b2;
+            --glass-border: rgba(255,255,255,0.06);
+            --success: #10b981;
+            --danger: #fb7185;
+            --mono: "SFMono-Regular", Menlo, Monaco, "Roboto Mono", "Courier New", monospace;
+            --radius: 12px;
+        }
+
+        /* Reset and base */
+        *{box-sizing: border-box}
+        html,body{height:100%}
+        body{
+            margin:0;
+            font-family: Inter, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background: radial-gradient(1200px 600px at 10% 10%, rgba(139,92,246,0.12), transparent),
+                        radial-gradient(900px 500px at 90% 90%, rgba(6,182,212,0.07), transparent),
+                        linear-gradient(180deg, var(--bg-1), var(--bg-2));
+            color:#e6eef6;
+            -webkit-font-smoothing:antialiased;
+            -moz-osx-font-smoothing:grayscale;
+            overflow-x:hidden;
+            padding:32px;
+        }
+
+        /* Top navigation / hero */
+        .wrap{
+            max-width:1100px;
+            margin:0 auto;
+        }
+
+        .hero{
+            display:flex;
+            gap:24px;
+            align-items:center;
+            background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+            border:1px solid var(--glass-border);
+            border-radius:var(--radius);
+            padding:22px;
+            box-shadow: 0 6px 30px rgba(2,6,23,0.6);
+            backdrop-filter: blur(8px) saturate(120%);
+        }
+
+        .brand {
+            display:flex;
+            gap:16px;
+            align-items:center;
+            min-width:260px;
+        }
+
+        .brand-logo{
+            width:72px;
+            height:72px;
+            border-radius:14px;
+            background: linear-gradient(135deg, var(--accent), var(--accent-2));
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            color:white;
+            font-weight:700;
+            font-size:20px;
+            box-shadow: 0 8px 30px rgba(139,92,246,0.18), inset 0 -4px 10px rgba(0,0,0,0.2);
+        }
+
+        .brand-meta h1{
+            margin:0;
+            font-size:20px;
+            letter-spacing: -0.2px;
+        }
+        .brand-meta p{
+            margin:6px 0 0 0;
+            color:var(--muted);
+            font-size:13px;
+        }
+
+        .hero-ops{
+            margin-left:auto;
+            display:flex;
+            gap:12px;
+            align-items:center;
+        }
+
+        .primary-btn{
+            display:inline-flex;
+            align-items:center;
+            gap:10px;
+            background: linear-gradient(90deg, var(--accent), #6ee7b7 70%);
+            color:#07111a;
+            padding:10px 18px;
+            border-radius:999px;
+            font-weight:600;
+            text-decoration:none;
+            box-shadow: 0 8px 30px rgba(139,92,246,0.14);
+            border: none;
+            cursor:pointer;
+            transition: transform .16s ease, box-shadow .16s ease;
+        }
+        .primary-btn:hover{ transform: translateY(-3px); box-shadow: 0 18px 40px rgba(139,92,246,0.18); }
+
+        .ghost-btn{
+            background:transparent;
+            border:1px solid rgba(255,255,255,0.06);
+            color:var(--muted);
+            padding:8px 14px;
+            border-radius:10px;
+            text-decoration:none;
+            font-size:13px;
+        }
+
+        /* Intro section */
+        .intro{
+            display:grid;
+            grid-template-columns: 1fr 380px;
+            gap:22px;
+            margin-top:20px;
+        }
+
+        .card{
+            background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+            border:1px solid var(--glass-border);
+            border-radius:14px;
+            padding:20px;
+            box-shadow: 0 6px 30px rgba(2,6,23,0.45);
+        }
+
+        .lead-title{
+            font-size:28px;
+            margin:0 0 8px 0;
+            color: #f7fbff;
+        }
+        .lead-sub{
+            margin:0 0 16px 0;
+            color:var(--muted);
+            font-size:15px;
+        }
+
+        .stats{
+            display:flex;
+            gap:12px;
+            margin-top:10px;
+            flex-wrap:wrap;
+        }
+        .stat{
+            background: linear-gradient(180deg, rgba(255,255,255,0.018), rgba(255,255,255,0.01));
+            border-radius:10px;
+            padding:10px;
+            min-width:120px;
+            text-align:center;
+            border: 1px solid rgba(255,255,255,0.02);
+        }
+        .stat b{display:block; font-size:18px; color:#fff}
+        .stat span{font-size:13px; color:var(--muted)}
+
+        /* Right column: quick actions */
+        .quick{
+            display:flex;
+            flex-direction:column;
+            gap:12px;
+        }
+        .quick .panel{
+            display:flex;
+            align-items:center;
+            gap:12px;
+            padding:14px;
+            border-radius:12px;
+            background: linear-gradient(90deg, rgba(255,255,255,0.012), rgba(255,255,255,0.008));
+            border:1px solid rgba(255,255,255,0.02);
+        }
+        .panel .icon{
+            width:46px;
+            height:46px;
+            border-radius:10px;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            font-weight:700;
+            color:#07111a;
+            background: linear-gradient(135deg, #c7b0ff, #8beaf0);
+        }
+        .panel .meta h4{margin:0; font-size:15px}
+        .panel .meta p{margin:4px 0 0 0; color:var(--muted); font-size:13px}
+
+        /* Content area */
+        .content-area{
+            margin-top:22px;
+            display:grid;
+            grid-template-columns: 1fr;
+            gap:18px;
+        }
+
+        .overview{
+            display:flex;
+            gap:18px;
+            align-items:flex-start;
+            flex-wrap:wrap;
+        }
+
+        .doc{
+            flex:1 1 640px;
+            padding:18px;
+            border-radius:12px;
+            background: linear-gradient(180deg, rgba(255,255,255,0.015), rgba(255,255,255,0.01));
+            border:1px solid rgba(255,255,255,0.03);
+        }
+
+        .doc h2{margin:0 0 8px 0; font-size:20px}
+        .doc p{color:var(--muted); margin:0 0 12px 0; line-height:1.6; font-size:14px}
+
+        /* code block style */
+        pre{
+            background: linear-gradient(180deg, rgba(2,6,23,0.6), rgba(2,6,23,0.5));
+            border-radius:10px;
+            padding:14px;
+            overflow:auto;
+            border:1px solid rgba(255,255,255,0.02);
+            color:#d6f3ff;
+            font-family: var(--mono);
+            font-size:13px;
+            line-height:1.45;
+        }
+        code{white-space:pre; display:block;}
+
+        /* table */
+        table{
+            width:100%;
+            border-collapse:collapse;
+            margin-top:12px;
+            font-size:14px;
+            color:#eaf6ff;
+            overflow:hidden;
+            border-radius:8px;
+        }
+        th,td{
+            padding:10px 12px;
+            border-bottom:1px solid rgba(255,255,255,0.03);
+            text-align:left;
+        }
+        th{
+            color:var(--muted);
+            font-weight:600;
+            background: rgba(255,255,255,0.01);
+        }
+
+        /* badges and highlights */
+        .badge{
+            display:inline-block;
+            padding:6px 10px;
+            border-radius:999px;
+            background: linear-gradient(90deg, rgba(139,92,246,0.14), rgba(6,182,212,0.08));
+            color:#fff;
+            font-weight:600;
+            font-size:12px;
+        }
+
+        .highlight{
+            color:#07111a;
+            background:linear-gradient(90deg, #fff7cc, #ffd6b6);
+            padding:2px 6px;
+            border-radius:6px;
+            font-weight:700;
+        }
+
+        /* footer area */
+        .faq-grid{
+            display:grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px,1fr));
+            gap:12px;
+            margin-top:12px;
+        }
+
+        .faq{
+            padding:12px;
+            border-radius:10px;
+            background: linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.008));
+            border:1px solid rgba(255,255,255,0.02);
+        }
+        .faq h4{margin:0 0 6px 0}
+        .muted{color:var(--muted)}
+
+        /* responsive */
+        @media (max-width:980px){
+            .intro{grid-template-columns:1fr;}
+            .hero{flex-direction:column; align-items:flex-start}
+            .brand{min-width:auto}
+            .quick{flex-direction:row; justify-content:space-between}
+            .primary-btn{width:100%}
+        }
+        @media (max-width:640px){
+            body{padding:16px}
+            .brand-logo{width:56px;height:56px;font-size:16px}
+            .lead-title{font-size:20px}
+            pre{font-size:12px}
+        }
+
+        /* subtle animated floating blobs for background */
+        .bg-blob{
+            position:fixed;
+            width:420px;
+            height:420px;
+            border-radius:50%;
+            filter: blur(100px);
+            opacity:0.12;
+            z-index:0;
+            pointer-events:none;
+        }
+        .blob-1{ background: radial-gradient(circle at 30% 30%, #8b5cf6, transparent 40%); top:-120px; left:-80px; transform:rotate(12deg); animation: float 10s ease-in-out infinite; }
+        .blob-2{ background: radial-gradient(circle at 70% 70%, #06b6d4, transparent 40%); bottom:-120px; right:-40px; transform:rotate(-8deg); animation: float 12s ease-in-out infinite; }
+        @keyframes float{0%{transform:translateY(0) rotate(0)}50%{transform:translateY(-18px) rotate(6deg)}100%{transform:translateY(0) rotate(0)}}
+    </style>
+</head>
+<body>
+    <div class="bg-blob blob-1" aria-hidden="true"></div>
+    <div class="bg-blob blob-2" aria-hidden="true"></div>
+
+    <div class="wrap">
+        <header class="hero" role="banner" aria-label="Claude-4-1 主题的简易API中转站">
+            <div class="brand">
+                <div class="brand-logo" aria-hidden="true">C4.1</div>
+                <div class="brand-meta">
+                    <h1>简易API • Claude-4-1 专题通道</h1>
+                    <p>国内直连 · Claude-4-1 优化通道 · 低延迟稳定转发</p>
+                </div>
+            </div>
+
+            <div class="hero-ops">
+                <div style="text-align:right;">
+                    <div style="font-size:13px;color:var(--muted)">实时更新</div>
+                    <div style="font-weight:700;font-size:16px" id="curdate"></div>
+                </div>
+
+                <a href="https://jeniya.cn/" class="ghost-btn" target="_blank" rel="noopener">平台首页</a>
+                <a href="https://jeniya.cn/" class="primary-btn" target="_blank" rel="noopener" aria-label="注册并体验 Claude-4-1">
+                    试用 Claude-4-1
+                </a>
+            </div>
+        </header>
+
+        <section class="intro" aria-labelledby="intro-title">
+            <div class="card">
+                <h2 id="intro-title" class="lead-title">专属 Claude-4-1 的中转与优化通道</h2>
+                <p class="lead-sub">本页为 Claude-4-1 主题页面，提供一站式 API 中转、文档示例与快速接入指南。我们聚焦 Claude-4-1 的稳定性、延迟优化与国内兼容性，让接入更顺畅。</p>
+
+                <div class="stats" role="list">
+                    <div class="stat" role="listitem">
+                        <b>国内节点</b>
+                        <span class="muted">多地域部署 · 低延迟</span>
+                    </div>
+                    <div class="stat" role="listitem">
+                        <b>7×24</b>
+                        <span class="muted">稳定可靠 · 企业 SLA</span>
+                    </div>
+                    <div class="stat" role="listitem">
+                        <b>即开即用</b>
+                        <span class="muted">注册赠送测试额度</span>
+                    </div>
+                    <div class="stat" role="listitem">
+                        <b>兼容性</b>
+                        <span class="muted">与主流 SDK 无缝对接</span>
+                    </div>
+                </div>
+            </div>
+
+            <aside class="quick">
+                <div class="panel">
+                    <div class="icon">API</div>
+                    <div class="meta">
+                        <h4>Claude-4-1 通道</h4>
+                        <p class="muted">专用路由 + 延迟优化</p>
+                    </div>
+                </div>
+
+                <div class="panel">
+                    <div class="icon">Docs</div>
+                    <div class="meta">
+                        <h4>中文文档</h4>
+                        <p class="muted">示例齐全，上手快</p>
+                    </div>
+                </div>
+
+                <div class="panel" style="justify-content:space-between;">
+                    <div style="display:flex;gap:12px;align-items:center;">
+                        <div class="icon">∞</div>
+                        <div class="meta">
+                            <h4>多模型接入</h4>
+                            <p class="muted">Claude / GPT / Deepseek</p>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+        </section>
+
+        <main class="content-area" role="main">
+            <article class="doc card" aria-labelledby="why-choose">
+                <h2 id="why-choose">为什么在 Claude-4-1 主题下选择简易API？</h2>
+                <p>我们在 Claude-4-1 专题通道的优化包括：智能路由、请求并发处理、中文/长文本友好配置与预置的速率控制，帮助您稳定且经济地调用 Claude-4-1 及其他大模型。</p>
+
+                <h3 style="margin-top:12px;">核心优势</h3>
+                <ul style="margin-top:8px;color:var(--muted);line-height:1.6;">
+                    <li>✅ 国内直连：无需科学上网，接入更简单</li>
+                    <li>✅ 延迟优化：多节点路由，响应更快更稳定</li>
+                    <li>✅ 中文支持优化：针对长中文对话与上下文管理进行微调建议</li>
+                    <li>✅ 成本控制：按量计费，支持人民币结算</li>
+                </ul>
+
+                <h3 style="margin-top:14px;">示例：使用 Claude-4-1 通道（Python）</h3>
+                <pre><code># 示例：使用简易API中转调用 Claude-4-1
+import requests
+
+API_KEY = "your_jeniya_api_key"
+API_URL = "https://api.jeniya.cn/v1/claude/chat"   # Claude-4-1 专用中转 endpoint
+
+headers = {
+    "Authorization": f"Bearer {API_KEY}",
+    "Content-Type": "application/json"
+}
+
+payload = {
+    "model": "claude-4-1",
+    "messages": [
+        {"role": "system", "content": "你是一个精通中文的帮助型助手，擅长长文本理解与总结。"},
+        {"role": "user", "content": "请简要说明 API 中转站的作用以及 Claude-4-1 的优势。"}
+    ],
+    "max_tokens": 800
+}
+
+resp = requests.post(API_URL, headers=headers, json=payload, timeout=20)
+print(resp.status_code)
+print(resp.json())</code></pre>
+
+                <p class="muted" style="margin-top:12px;">提示：将 model 字段设置为 "claude-4-1" 可直接调用本平台为该模型优化的中转通道。更多示例请登录控制台查看 SDK 文档。</p>
+            </article>
+
+            <section class="card" aria-labelledby="models">
+                <h2 id="models">支持的主流模型与服务</h2>
+                <p class="muted">我们同时支持多家大模型的中转接入，您可以在同一平台管理多模型 API 密钥与路由策略。</p>
+
+                <table role="table" aria-label="模型对比">
+                    <thead>
+                        <tr>
+                            <th>模型/服务</th>
+                            <th>适用场景</th>
+                            <th>备注</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>claude-4-1</strong></td>
+                            <td>长文本理解、对话助手、创作建议</td>
+                            <td><span class="badge">主题通道</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>GPT-4 系列</strong></td>
+                            <td>广泛通用、代码与创作任务</td>
+                            <td>多模型接入</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Deepseek</strong></td>
+                            <td>中文代码理解、工程类任务</td>
+                            <td>本地优化策略</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <section class="card" aria-labelledby="faq">
+                <h2 id="faq">常见问题（FAQ）</h2>
+
+                <div class="faq-grid" style="margin-top:12px;">
+                    <div class="faq">
+                        <h4>API 中转是否保存对话？</h4>
+                        <p class="muted">平台正常不保存用户对话，仅做请求转发与短期缓存用于稳定性优化。如需严格隐私保护，可联系商务定制存储策略。</p>
+                    </div>
+
+                    <div class="faq">
+                        <h4>如何获取 API Key？</h4>
+                        <p class="muted">注册并登录控制台 → API 管理 → 创建密钥。新用户通常可领取体验额度。</p>
+                    </div>
+
+                    <div class="faq">
+                        <h4>是否支持 SDK 和示例代码？</h4>
+                        <p class="muted">支持 Python / Node.js / Go / Java / PHP 等常用 SDK，示例和快速接入指南在控制台文档页面提供。</p>
+                    </div>
+
+                    <div class="faq">
+                        <h4>延迟与稳定性如何？</h4>
+                        <p class="muted">多地节点 + 智能路由，平均延迟可达 50-120ms，具体视网络与模型而定。</p>
+                    </div>
+                </div>
+
+                <div style="margin-top:14px;display:flex;gap:10px;align-items:center;">
+                    <a class="primary-btn" href="https://jeniya.cn/" target="_blank" rel="noopener">立即试用 Claude-4-1</a>
+                    <a class="ghost-btn" href="https://jeniya.cn/" target="_blank" rel="noopener">查看文档</a>
+                </div>
+
+                <p style="margin-top:12px;font-size:13px;color:var(--muted)">最后更新时间：<strong id="update-time">2025-03-26</strong></p>
+            </section>
+        </main>
+
+        <footer style="margin-top:22px;color:var(--muted);font-size:13px">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+                <div>© 2025 简易API • 提供 Claude-4-1 专题通道。非官方产品，与模型提供方无隶属关系。</div>
+                <div style="display:flex;gap:12px;">
+                    <a class="ghost-btn" href="https://jeniya.cn/" target="_blank" rel="noopener">隐私政策</a>
+                    <a class="ghost-btn" href="https://jeniya.cn/" target="_blank" rel="noopener">服务条款</a>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        // 设置日期显示
+        function pad(n){ return n<10 ? '0'+n : n; }
+        function formatDate(d){
+            return d.getFullYear() + '年' + pad(d.getMonth()+1) + '月' + pad(d.getDate()) + '日';
+        }
+        const now = new Date();
+        document.getElementById('curdate').textContent = formatDate(now);
+        document.getElementById('update-time').textContent = formatDate(now);
+
+        // 简单无侵入交互：当用户关注试用按钮时给出微动画提示（用于可访问性）
+        const primary = document.querySelector('.primary-btn');
+        primary.addEventListener('focus', ()=> primary.style.boxShadow = '0 22px 60px rgba(139,92,246,0.20)');
+        primary.addEventListener('blur', ()=> primary.style.boxShadow = '');
+
+        // 如果需要，后续可以在这里追加主题切换或更多动态效果
+    </script>
+</body>
+</html>
